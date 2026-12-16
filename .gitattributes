@@ -1,2 +1,18 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Keep LF line endings across platforms (prevents CRLF conversion on Windows)
+* text=auto eol=lf
+
+*.sh text eol=lf
+*.awk text eol=lf
+*.py text eol=lf
+*.R text eol=lf
+*.cpp text eol=lf
+*.cc text eol=lf
+*.c text eol=lf
+*.hpp text eol=lf
+*.h text eol=lf
+Makefile text eol=lf
+meson.build text eol=lf
+meson_options.txt text eol=lf
+
+*.pdf binary
+*.png binary

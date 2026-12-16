@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# C++ build artifacts
+benchmark_cpp/bihash_benchmark
+benchmark_cpp/*.o
+benchmark_cpp/build/
+
+# Large raw benchmark data (archived on Zenodo)
+data/
+seqs.fa
+bihash_normalized_hash_*.txt
+ramTest*.log
+k*.txt

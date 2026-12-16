@@ -1,0 +1,4 @@
+k	biHash-CG	biHash-CA	biHash-CC	biHash-CT	biHash-3base-CT	biHash-3base-GA	biHash-2base	CityHash	MurmurHash	xxHash	Rabin-Karp
+50	5.76	5.76	5.76	5.76	5.76	5.76	5.76	9.22	9.22	9.22	9.22
+150	5.76	5.76	5.76	5.76	5.76	5.76	5.76	9.22	9.22	9.22	9.22
+250	5.76	5.76	5.76	5.76	5.76	5.76	5.76	9.22	9.22	9.22	9.22

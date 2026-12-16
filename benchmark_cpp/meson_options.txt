@@ -1,0 +1,2 @@
+option('btllib_prefix', type : 'string', value : '',
+       description : 'Optional prefix containing btllib include/ and lib/ (e.g., $CONDA_PREFIX)')
