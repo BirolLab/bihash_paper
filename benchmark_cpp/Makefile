@@ -3,7 +3,7 @@ CC  ?= gcc
 BTLLIB_PREFIX ?= $(CONDA_PREFIX)
 comma := ,
 
-CPPFLAGS_EXTRA := $(if $(BTLLIB_PREFIX),-isystem $(BTLLIB_PREFIX)/include,)
+CPPFLAGS_EXTRA := -I. $(if $(BTLLIB_PREFIX),-isystem $(BTLLIB_PREFIX)/include,)
 LDFLAGS_EXTRA  := $(if $(BTLLIB_PREFIX),-L$(BTLLIB_PREFIX)/lib -Wl$(comma)-rpath$(comma)$(BTLLIB_PREFIX)/lib,)
 
 CXXFLAGS ?= -std=c++17 -O2 -fopenmp -Wall -Wextra -Wno-implicit-fallthrough -Wno-vla

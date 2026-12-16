@@ -24,10 +24,10 @@ run_runtime() {
     local k="${ks[$idx]}"
     echo "runtime k=${k}"
     if [[ "$idx" -eq 0 ]]; then
-      "${BIN}" -j 48 -q 1000000 -l 250 -g 1000 -t 100000 -h 1 -k "${k}" ./ \
+      "${BIN}" -q 1000000 -l 250 -g 1000 -t 100000 -h 1 -k "${k}" ./ \
         | grep -A1 biHash-CG | awk -f "${SCRIPT_DIR}/transpose.awk" | sed "s/\$/\t${k}/" > "data/raw_runtime/k${k}.txt"
     else
-      "${BIN}" -j 48 -q 1000000 -l 250 -g 1000 -t 100000 -h 1 -k "${k}" -i seqs.fa \
+      "${BIN}" -q 1000000 -l 250 -g 1000 -t 100000 -h 1 -k "${k}" -i seqs.fa \
         | grep -A1 biHash-CG | awk -f "${SCRIPT_DIR}/transpose.awk" | sed "s/\$/\t${k}/" > "data/raw_runtime/k${k}.txt"
     fi
   done
@@ -38,18 +38,18 @@ run_uniformity() {
   mkdir -p data/normalized_hashes
   if [[ -f "data/uniformity_seq_1000101nt.fa" ]]; then
     cp data/uniformity_seq_1000101nt.fa seqs.fa
-    "${BIN}" -j 48 -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 0 -y 1 -i seqs.fa | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_CG.txt
+    "${BIN}" -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 0 -y 1 -i seqs.fa | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_CG.txt
   else
-    "${BIN}" -j 48 -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 0 -y 1 ./ | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_CG.txt
+    "${BIN}" -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 0 -y 1 ./ | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_CG.txt
     cp seqs.fa data/uniformity_seq_1000101nt.fa
   fi
 
-  "${BIN}" -j 48 -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 1 -y 2 -i seqs.fa | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_CC.txt
-  "${BIN}" -j 48 -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 2 -y 3 -i seqs.fa | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_CA.txt
-  "${BIN}" -j 48 -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 3 -y 4 -i seqs.fa | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_CT.txt
-  "${BIN}" -j 48 -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 5 -y 5 -i seqs.fa | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_3base_CT.txt
-  "${BIN}" -j 48 -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 6 -y 6 -i seqs.fa | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_3base_GA.txt
-  "${BIN}" -j 48 -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 4 -y 7 -i seqs.fa | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_2base.txt
+  "${BIN}" -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 1 -y 2 -i seqs.fa | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_CC.txt
+  "${BIN}" -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 2 -y 3 -i seqs.fa | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_CA.txt
+  "${BIN}" -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 3 -y 4 -i seqs.fa | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_CT.txt
+  "${BIN}" -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 5 -y 5 -i seqs.fa | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_3base_CT.txt
+  "${BIN}" -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 6 -y 6 -i seqs.fa | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_3base_GA.txt
+  "${BIN}" -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 4 -y 7 -i seqs.fa | tail -n +5 > data/normalized_hashes/bihash_normalized_hash_2base.txt
 
   for tag in CG CA CC CT 3base_CT 3base_GA 2base; do
     python3 "${SCRIPT_DIR}/calc_hash_stats.py" "data/normalized_hashes/bihash_normalized_hash_${tag}.txt" 1000 \
@@ -75,11 +75,11 @@ run_ram() {
     for k in 50 150 250; do
       echo "ram ${name} k=${k}"
       if [[ "$first_run" -eq 1 ]]; then
-        "${BIN}" -j 48 -q 1000000 -l 250 -g 1000 -t 100000 -a "${id}" -h 1 -k "${k}" -r ./ > /dev/null
+        "${BIN}" -q 1000000 -l 250 -g 1000 -t 100000 -a "${id}" -h 1 -k "${k}" -r ./ > /dev/null
         first_run=0
       fi
       /usr/bin/time -pv -o "data/raw_ram_logs/ramTest${name}k${k}h1.log" \
-        "${BIN}" -j 48 -q 1000000 -l 250 -g 1000 -t 100000 -a "${id}" -h 1 -k "${k}" -i -r seqs.fa > /dev/null
+        "${BIN}" -q 1000000 -l 250 -g 1000 -t 100000 -a "${id}" -h 1 -k "${k}" -i -r seqs.fa > /dev/null
     done
   done
   python3 "${SCRIPT_DIR}/ram.py" --input-dir data/raw_ram_logs --output ram_comparison_results.tsv

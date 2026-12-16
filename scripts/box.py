@@ -8,6 +8,9 @@ import scipy.stats as stats
 
 def plot_qq(data, ax, label_name, show_x_label=True, show_y_label=True):
     stats.probplot(data, plot=ax)
+    lines = ax.get_lines()
+    if lines:
+        lines[0].set_rasterized(True)
     ax.set_title("", weight="bold", fontsize=14)
     ax.set_xlabel("Theoretical Quantiles" if show_x_label else "", weight="bold", fontsize=10)
     ax.set_ylabel(f"Sample Quantiles {label_name}" if show_y_label else "", weight="bold", fontsize=10)
