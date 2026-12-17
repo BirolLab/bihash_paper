@@ -71,7 +71,7 @@ def main():
         c for c in pivot_df.columns if c not in col_order
     ]
     pivot_df = pivot_df[ordered_cols]
-    pivot_df.to_csv(args.output, sep="\t")
+    pivot_df.to_csv(args.output, sep="\t", float_format="%.2f")
     print(pivot_df)
 
 
