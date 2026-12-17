@@ -2,7 +2,7 @@
 
 Benchmark harness, raw benchmark outputs, analysis scripts, and plots for **biHash: bisulfite-aware recursive nucleotide hashing** (implemented in [btllib](https://github.com/BirolLab/btllib) v1.8.0).
 
-This repository is archived on Zenodo *(DOI placeholder)*.
+This repository is archived on Zenodo (https://doi.org/10.5281/zenodo.25309329).
 
 ## Contents
 
