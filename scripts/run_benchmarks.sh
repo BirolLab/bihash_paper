@@ -61,25 +61,22 @@ run_uniformity() {
 
 run_ram() {
   mkdir -p data/raw_ram_logs
+  local ram_seq="data/uniformity_seq_1000101nt.fa"
+  if [[ ! -f "${ram_seq}" ]]; then
+    "${BIN}" -q 1 -l 1000101 -g 5000000 -t 100 -z -k 102 -a 0 -y 1 ./ > /dev/null
+    cp seqs.fa "${ram_seq}"
+  fi
   local -A alg_ids=(
     [biHashCG]=0 [biHashCC]=1 [biHashCA]=2 [biHashCT]=3
     [biHash2base]=4 [biHash3baseCT]=5 [biHash3baseGA]=6
     [CityHash]=7 [MurmurHash]=8 [xxHash]=9 [RabinKarp]=10
   )
-  local first_run=1
-  if [[ -f "seqs.fa" ]] && [[ "$(grep -c '^>' seqs.fa)" -eq 1000000 ]]; then
-    first_run=0
-  fi
   for name in biHashCG biHashCA biHashCC biHashCT biHash3baseCT biHash3baseGA biHash2base CityHash MurmurHash xxHash RabinKarp; do
     local id="${alg_ids[$name]}"
     for k in 50 150 250; do
       echo "ram ${name} k=${k}"
-      if [[ "$first_run" -eq 1 ]]; then
-        "${BIN}" -q 1000000 -l 250 -g 1000 -t 100000 -a "${id}" -h 1 -k "${k}" -r ./ > /dev/null
-        first_run=0
-      fi
       /usr/bin/time -pv -o "data/raw_ram_logs/ramTest${name}k${k}h1.log" \
-        "${BIN}" -q 1000000 -l 250 -g 1000 -t 100000 -a "${id}" -h 1 -k "${k}" -i -r seqs.fa > /dev/null
+        "${BIN}" -q 1 -l 1000101 -g 1000 -t 100000 -a "${id}" -h 1 -k "${k}" -i -r "${ram_seq}" > /dev/null
     done
   done
   python3 "${SCRIPT_DIR}/ram.py" --input-dir data/raw_ram_logs --output ram_comparison_results.tsv

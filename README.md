@@ -10,7 +10,7 @@ Raw benchmark outputs (`uniformity_seq_1000101nt.fa`, normalized hash files, per
 - `scripts/` — Benchmark runner (`run_benchmarks.sh`, `transpose.awk`) and Python stats scripts (`calc_hash_stats.py`, `ks.py`, `box.py`, `ram.py`).
 - `bihash.R` — Generates runtime plots (PDF and 300-dpi PNG) in `figures/` from `kResults.tsv`.
 - `kResults.tsv` — Runtime benchmark results across *k* = 26–250 (1 000 000 × 250-nt sequences).
-- `ram_comparison_results.tsv` — Peak memory (MB) across *k* = 50, 150, and 250.
+- `ram_comparison_results.tsv` — Peak memory (MB) across *k* = 50, 150, and 250 on a 1 000 101-nt sequence.
 
 ## Dependencies
 
