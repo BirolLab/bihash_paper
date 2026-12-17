@@ -12,9 +12,8 @@ benchmark_cpp/bihash_benchmark
 benchmark_cpp/*.o
 benchmark_cpp/build/
 
-# Large raw benchmark data (archived on Zenodo)
-data/
-seqs.fa
-bihash_normalized_hash_*.txt
-ramTest*.log
-k*.txt
+# Temporary root-level benchmark outputs
+/seqs.fa
+/bihash_normalized_hash_*.txt
+/ramTest*.log
+/k*.txt

@@ -1,0 +1,11 @@
+bsHash-CG	1.71674	50
+bsHash-CC	1.74287	50
+bsHash-CA	1.72178	50
+bsHash-CT	1.72261	50
+bsHash-BI	1.06143	50
+bsHashDirectional-CT	2.06874	50
+bsHashDirectional-GA	2.07417	50
+CityHash	24.2652	50
+MurmurHash	24.8035	50
+xxHash	28.6632	50
+Rabin-Karp	20.0919	50

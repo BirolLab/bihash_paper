@@ -1,0 +1,3 @@
+Average: 1000.0
+Standard deviation: 32.52448308582321
+KS test: KstestResult(statistic=0.0006269999999999887, pvalue=0.8264012596504062, statistic_location=0.214298, statistic_sign=-1)
